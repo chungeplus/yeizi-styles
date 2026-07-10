@@ -12,8 +12,8 @@
 /**
  * 描述 Xxx。
  */
-function parseValue(rawInput: string): string {
-  return rawInput.trim()
+function trimValue(value: string): string {
+  return value.trim()
 }
 ```
 
@@ -21,140 +21,10 @@ function parseValue(rawInput: string): string {
 
 ```typescript
 // 描述 Xxx
-function parseValue(rawInput: string): string {
-  return rawInput.trim()
+function trimValue(value: string): string {
+  return value.trim()
 }
 ```
-
-### 有参数时写 `@param`
-
-> 函数和方法有参数时写 `@param`。
-
-推荐写法
-
-```typescript
-/**
- * 描述 Xxx。
- *
- * @param rawInput 输入文本。
- */
-function parseValue(rawInput: string): string {
-  return rawInput.trim()
-}
-```
-
-不推荐写法
-
-```typescript
-/**
- * 描述 Xxx。
- */
-function parseValue(rawInput: string): string {
-  return rawInput.trim()
-}
-```
-
-### 有返回值时写 `@returns`
-
-> 函数和方法有返回值时写 `@returns`。
-
-推荐写法
-
-```typescript
-/**
- * 描述 Xxx。
- *
- * @returns 结果。
- */
-function getValue(): string {
-  return ""
-}
-```
-
-不推荐写法
-
-```typescript
-/**
- * 描述 Xxx。
- */
-function getValue(): string {
-  return ""
-}
-```
-
-### 会抛错时写 `@throws`
-
-> 函数和方法会主动抛出错误时，写 `@throws`。调用方需要提前知道这里会抛错时，也写 `@throws`。
-
-推荐写法
-
-```typescript
-/**
- * 描述 Xxx。
- *
- * @throws 输入为空时抛出错误。
- */
-function loadValue(): string {
-  throw new ParseError("输入为空")
-}
-```
-
-不推荐写法
-
-```typescript
-/**
- * 描述 Xxx。
- */
-function loadValue(): string {
-  throw new ParseError("输入为空")
-}
-```
-
-### 可复用函数和方法写 `@example`
-
-> 不是所有函数和方法都写 `@example`。只有可复用函数和方法写 `@example`，并且至少写一个。逻辑复杂、参数多样性大或需要覆盖不同调用结果时，写多个 `@example`。没有返回值的流程函数不写 `@example`。
-
-推荐写法
-
-````typescript
-/**
- * 描述 Xxx。
- *
- * @example
- * ```typescript
- * parseValue("a") // "a"
- * ```
- */
-function parseValue(rawInput: string): string {
-  return rawInput
-}
-
-/**
- * 串联主流程。
- */
-function runMainFlow(): void {}
-````
-
-不推荐写法
-
-````typescript
-/**
- * 描述 Xxx。
- */
-function parseValue(rawInput: string): string {
-  return rawInput
-}
-
-/**
- * 串联主流程。
- *
- * @example
- * ```typescript
- * runMainFlow()
- * ```
- */
-function runMainFlow(): void {}
-````
 
 ### TSDoc 标签块内部不要空行，块之间要空行
 
@@ -166,20 +36,20 @@ function runMainFlow(): void {}
 
 ````typescript
 /**
- * 解析输入值。
+ * 拆分输入值。
  *
- * @param rawInput 输入文本。
- * @returns 解析结果。
+ * @param value 输入文本。
+ * @returns 拆分结果。
  * @throws 输入格式错误时抛出错误。
  *
  * @example
  * ```typescript
- * parseValue("a") // ["a"]
- * parseValue("a,b") // ["a", "b"]
+ * splitValue("a") // ["a"]
+ * splitValue("a,b") // ["a", "b"]
  * ```
  */
-function parseValue(rawInput: string): string[] {
-  return rawInput.split(",")
+function splitValue(value: string): string[] {
+  return value.split(",")
 }
 ````
 
@@ -187,41 +57,41 @@ function parseValue(rawInput: string): string[] {
 
 ````typescript
 /**
- * 解析输入值。
+ * 拆分输入值。
  *
- * @param rawInput 输入文本。
+ * @param value 输入文本。
  *
- * @returns 解析结果。
+ * @returns 拆分结果。
  *
  * @throws 输入格式错误时抛出错误。
  *
  * @example
  * ```typescript
- * parseValue("a") // ["a"]
+ * splitValue("a") // ["a"]
  *
- * parseValue("a,b") // ["a", "b"]
+ * splitValue("a,b") // ["a", "b"]
  * ```
  */
-function parseValue(rawInput: string): string[] {
-  return rawInput.split(",")
+function splitValue(value: string): string[] {
+  return value.split(",")
 }
 ````
 
 ````typescript
 /**
- * 解析输入值。
- * @param rawInput 输入文本。
- * @returns 解析结果。
+ * 拆分输入值。
+ * @param value 输入文本。
+ * @returns 拆分结果。
  * @throws 输入格式错误时抛出错误。
  * @example
  * ```typescript
- * parseValue("a") // ["a"]
+ * splitValue("a") // ["a"]
  *
- * parseValue("a,b") // ["a", "b"]
+ * splitValue("a,b") // ["a", "b"]
  * ```
  */
-function parseValue(rawInput: string): string[] {
-  return rawInput.split(",")
+function splitValue(value: string): string[] {
+  return value.split(",")
 }
 ````
 
@@ -233,15 +103,15 @@ function parseValue(rawInput: string): string[] {
 
 ````typescript
 /**
- * 解析输入值。
+ * 拆分输入值。
  *
  * @example
  * ```typescript
- * parseValue("a,b") // ["a", "b"]
+ * splitValue("a,b") // ["a", "b"]
  * ```
  */
-function parseValue(rawInput: string): string[] {
-  return rawInput.split(",")
+function splitValue(value: string): string[] {
+  return value.split(",")
 }
 ````
 
@@ -249,49 +119,14 @@ function parseValue(rawInput: string): string[] {
 
 ````typescript
 /**
- * 解析输入值。
+ * 拆分输入值。
  *
  * @example
- * parseValue("a,b") // ["a", "b"]
+ * splitValue("a,b") // ["a", "b"]
  * ```
  */
-function parseValue(rawInput: string): string[] {
-  return rawInput.split(",")
-}
-````
-
-### `@example` 内容写在 `@example` 标签下一行
-
-> `@example` 的代码块写在 `@example` 标签下一行，不写在同一行尾。
-
-推荐写法
-
-````typescript
-/**
- * 解析输入值。
- *
- * @example
- * ```typescript
- * parseValue("a,b") // ["a", "b"]
- * ```
- */
-function parseValue(rawInput: string): string[] {
-  return rawInput.split(",")
-}
-````
-
-不推荐写法
-
-````typescript
-/**
- * 解析输入值。
- *
- * @example ```typescript
- * parseValue("a,b") // ["a", "b"]
- * ```
- */
-function parseValue(rawInput: string): string[] {
-  return rawInput.split(",")
+function splitValue(value: string): string[] {
+  return value.split(",")
 }
 ````
 
@@ -336,7 +171,7 @@ function runMainFlow(): void {}
 /**
  * 封装 Xxx 的入口。
  */
-class TaskRunner {
+class Runner {
   /**
    * 执行流程。
    */
@@ -349,7 +184,7 @@ class TaskRunner {
 ```typescript
 function runMainFlow(): void {}
 
-class TaskRunner {
+class Runner {
   public run(): void {}
 }
 ```
@@ -363,10 +198,10 @@ class TaskRunner {
 推荐写法
 
 ```typescript
-function processConfigList(configList: Config[]): void {
+function processItemList(itemList: Item[]): void {
   // 保留原始顺序
-  configList.forEach((configItem) => {
-    console.log(configItem.name)
+  itemList.forEach((item) => {
+    console.log(item.name)
   })
 }
 ```
@@ -374,12 +209,12 @@ function processConfigList(configList: Config[]): void {
 不推荐写法
 
 ```typescript
-function processConfigList(configList: Config[]): void {
+function processItemList(itemList: Item[]): void {
   /**
    * 保留原始顺序
    */
-  configList.forEach((config) => {
-    console.log(config.name)
+  itemList.forEach((item) => {
+    console.log(item.name)
   })
 }
 ```

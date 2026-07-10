@@ -8,19 +8,19 @@
 
 推荐写法
 ```typescript
-const ItemStatus = {
+const Status = {
   IDLE: "idle",
-  UPLOADING: "uploading",
+  BUSY: "busy",
 } as const
 
-type ItemStatus = typeof ItemStatus[keyof typeof ItemStatus]
+type Status = typeof Status[keyof typeof Status]
 ```
 
 不推荐写法
 ```typescript
-enum ItemStatus {
+enum Status {
   IDLE = "idle",
-  UPLOADING = "uploading",
+  BUSY = "busy",
 }
 ```
 
@@ -32,23 +32,15 @@ enum ItemStatus {
 
 推荐写法
 ```typescript
-interface Config {
+interface Item {
   value: string
-}
-
-interface RequestOptions {
-  timeoutMs: number
 }
 ```
 
 不推荐写法
 ```typescript
-type Config = {
+type Item = {
   value: string
-}
-
-type RequestOptions = {
-  timeoutMs: number
 }
 ```
 
@@ -58,21 +50,13 @@ type RequestOptions = {
 
 推荐写法
 ```typescript
-type RequestMode = "sync" | "async"
-
-type RequestHandler = (requestUrl: string) => Promise<string>
-
-type ConfigSummary = Pick<Config, "value">
+type Mode = "a" | "b"
 ```
 
 不推荐写法
 ```typescript
-interface RequestMode {
-  value: "sync" | "async"
-}
-
-interface RequestHandler {
-  (requestUrl: string): Promise<string>
+interface Mode {
+  value: "a" | "b"
 }
 ```
 
@@ -84,50 +68,22 @@ interface RequestHandler {
 
 推荐写法
 ```typescript
-function getName(config: Config): string {
-  return config.value
+function getValue(item: Item): string {
+  return item.value
 }
 
-const retryCount = 0
+const value = ""
 ```
 
 不推荐写法
 ```typescript
-function getName(config: any): string {
-  return config.value
+function getValue(item: any): string {
+  return item.value
 }
 
-const retryCount: any = 0
-const cachedValue: unknown = 0
+const value: unknown = ""
 ```
 
-### 类型明确时禁止额外使用泛型
-
-> 当字段、类、函数参数或返回值已经可以直接写成明确类型时，禁止为了形式统一、预留扩展额外引入泛型。泛型只在需要表达多个位置之间的类型关联、根据输入推导输出类型，或复用同一套类型约束时使用。
-
-推荐写法
-```typescript
-class WrappedError extends Error {
-  public readonly code: ErrorCode
-
-  public constructor(code: ErrorCode) {
-    super(code)
-    this.code = code
-  }
-}
-```
-
-不推荐写法
-```typescript
-class WrappedError<TCode extends string = string> extends Error {
-  public readonly code: TCode
-
-  public constructor(code: TCode) {
-    super(code)
-    this.code = code
-  }
-}
-```
 
 ### 禁止使用 `as` 类型断言，只有 `as const` 例外
 
@@ -135,19 +91,10 @@ class WrappedError<TCode extends string = string> extends Error {
 
 推荐写法
 ```typescript
-const platformList = ["web", "cli"] as const
-
-const config = {
-  timeoutMs: 3000,
-  retries: 3,
-} as const
+const modeList = ["a", "b"] as const
 ```
 
 不推荐写法
 ```typescript
-function parseConfig(rawInput: string): Config {
-  return rawInput as unknown as Config
-}
-
-const button = document.getElementById("submit") as HTMLButtonElement
+const item = { value: "" } as Item
 ```

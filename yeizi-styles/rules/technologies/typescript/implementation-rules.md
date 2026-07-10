@@ -9,19 +9,19 @@
 推荐写法
 
 ```typescript
-function parseValue(rawInput: string): string {
-  return rawInput.trim()
+function trimValue(value: string): string {
+  return value.trim()
 }
 ```
 
 不推荐写法
 
 ```typescript
-function parseValue(rawInput?: string): string {
-  if (rawInput === undefined) {
+function trimValue(value?: string): string {
+  if (value === undefined) {
     return ""
   }
-  return rawInput.trim()
+  return value.trim()
 }
 ```
 
@@ -32,26 +32,26 @@ function parseValue(rawInput?: string): string {
 推荐写法
 
 ```typescript
-function sortUserList(userList: User[]): User[] {
-  const nextUserList = [...userList]
+function sortList(list: Item[]): Item[] {
+  const nextList = [...list]
 
-  nextUserList.sort((leftUserItem, rightUserItem) => leftUserItem.order - rightUserItem.order)
+  nextList.sort((left, right) => left.order - right.order)
 
-  return nextUserList
+  return nextList
 }
 ```
 
 不推荐写法
 
 ```typescript
-function buildUserNameList(userList: readonly User[]): string[] {
-  return userList.map((user) => user.name)
+function buildNameList(list: readonly Item[]): string[] {
+  return list.map((item) => item.name)
 }
 
-function sortUserList(userList: User[]): User[] {
-  userList.sort((leftUser, rightUser) => leftUser.order - rightUser.order)
+function sortList(list: Item[]): Item[] {
+  list.sort((left, right) => left.order - right.order)
 
-  return userList
+  return list
 }
 ```
 
@@ -64,17 +64,17 @@ function sortUserList(userList: User[]): User[] {
 推荐写法
 
 ```typescript
-function renderError(title: string, message: string): void {
-  console.error(`[${title}] ${message}`)
+function print(title: string, content: string): void {
+  console.error(`[${title}] ${content}`)
 }
 ```
 
 不推荐写法
 
 ```typescript
-class TitlePrinter {
-  public render(title: string, message: string): void {
-    console.error(`[${title}] ${message}`)
+class Printer {
+  public print(title: string, content: string): void {
+    console.error(`[${title}] ${content}`)
   }
 }
 ```
@@ -85,29 +85,27 @@ class TitlePrinter {
 
 推荐写法
 ```typescript
-class TaskRunner {
-  public run(taskIdList: string[]): string[] {
-    return this.buildMessageList(taskIdList)
+class Runner {
+  public run(idList: string[]): string[] {
+    return this.buildMessageList(idList)
   }
 
-  private buildMessageList(taskIdList: string[]): string[] {
-    return taskIdList.map((taskId) => `已处理任务"${taskId}"。`)
+  private buildMessageList(idList: string[]): string[] {
+    return idList.map((id) => `处理"${id}"完成。`)
   }
 }
 ```
 
 不推荐写法
 ```typescript
-class TaskRunner {
-  public run(taskIdList: string[]): string[] {
-    return buildMessageList(taskIdList)
+class Runner {
+  public run(idList: string[]): string[] {
+    return buildMessageList(idList)
   }
 }
 
-function buildMessageList(
-  taskIdList: string[],
-): string[] {
-  return taskIdList.map((taskId) => `已处理任务"${taskId}"。`)
+function buildMessageList(idList: string[]): string[] {
+  return idList.map((id) => `处理"${id}"完成。`)
 }
 ```
 
@@ -146,7 +144,7 @@ class InputData {
 推荐写法
 
 ```typescript
-throw new ParseError("输入不能为空")
+throw new InputError("输入不能为空")
 ```
 
 不推荐写法
@@ -163,13 +161,13 @@ throw "输入不能为空"
 
 ```typescript
 } catch (error) {
-  if (error instanceof ParseError) {
-    throw new AppError(AppErrorCode.PARSE_FAILED, { cause: error })
+  if (error instanceof CustomError) {
+    throw new AppError(ErrorCode.SPECIFIC, { cause: error })
   }
   if (error instanceof Error) {
-    throw new AppError(AppErrorCode.BASE_ERROR, { cause: error })
+    throw new AppError(ErrorCode.BASE, { cause: error })
   }
-  throw new AppError(AppErrorCode.UNEXPECTED_ERROR)
+  throw new AppError(ErrorCode.UNKNOWN)
 }
 ```
 
@@ -177,7 +175,6 @@ throw "输入不能为空"
 
 ```typescript
 } catch (error) {
-  return (error as ParseError).code
+  return (error as CustomError).code
 }
 ```
-

@@ -42,15 +42,15 @@ const disabledStatus = true
 
 推荐写法
 ```typescript
-const hasPermission = false
-const hasChildren = true
-const hasNextPage = false
+const hasValue = false
+const hasChild = true
+const hasNext = false
 ```
 
 不推荐写法
 ```typescript
-const permission = false
-const childrenCount = 0
+const value = false
+const childCount = 0
 const nextPageExist = false
 ```
 
@@ -74,34 +74,30 @@ const deletable = true
 
 ### 集合命名使用 `List` 后缀
 
-> 集合类型的变量、参数和字段统一使用 `List` 后缀（如 `userList`、`productList`、`configList`），不写 `Xxxs` 形式的简单复数。
+> 集合类型的变量、参数和字段统一使用 `List` 后缀（如 `itemList`、`nameList`、`valueList`），不写 `Xxxs` 形式的简单复数。
 > 数组方法链中的中间变量也遵循相同的 List 后缀规则。
 
 推荐写法
 ```typescript
-const userList: User[] = []
-const productNameList: string[] = []
+const itemList: Item[] = []
 
-function processUserList(userList: User[]): void {}
+function processItemList(itemList: Item[]): void {}
 
 interface Container {
-  productList: Product[]
+  itemList: Item[]
 }
 
-// 方法链中的中间变量保持相同规则
-const enabledUserList = userList.filter((userItem) => userItem.isEnabled)
-const adminUserList = enabledUserList.filter((userItem) => userItem.role === "admin")
+const enabledItemList = itemList.filter((item) => item.isEnabled)
 ```
 
 不推荐写法
 ```typescript
-const users: User[] = []
-const names: string[] = []
+const items: Item[] = []
 
-function processUserList(users: User[]): void {}
+function processItemList(items: Item[]): void {}
 
 interface Container {
-  products: Product[]
+  items: Item[]
 }
 ```
 
@@ -112,18 +108,18 @@ interface Container {
 
 推荐写法
 ```typescript
-const userByNameMap = new Map(userList.map((userItem) => [userItem.name, userItem]))
-const productByIdMap = new Map(productList.map((productItem) => [productItem.id, productItem]))
+const itemByNameMap = new Map(itemList.map((item) => [item.name, item]))
+const itemByIdMap = new Map(itemList.map((item) => [item.id, item]))
 
-userByNameMap.forEach((userValue, userKey) => { ... })
+itemByNameMap.forEach((itemValue, itemKey) => { ... })
 ```
 
 不推荐写法
 ```typescript
-const userByName = new Map(userList.map(user => [user.name, user]))
+const itemByName = new Map(itemList.map(item => [item.name, item]))
 
-userByNameMap.forEach((value, key) => { ... })
-userByNameMap.forEach((user, name) => { ... })
+itemByNameMap.forEach((value, key) => { ... })
+itemByNameMap.forEach((item, name) => { ... })
 ```
 
 ### 去重集合使用 `Set` 后缀
@@ -132,13 +128,13 @@ userByNameMap.forEach((user, name) => { ... })
 
 推荐写法
 ```typescript
-const selectedUserNameSet = new Set(selectedUserNameList)
-const uniqueTagNameSet = new Set(tagNameList)
+const selectedNameSet = new Set(selectedNameList)
+const uniqueTagSet = new Set(tagList)
 ```
 
 不推荐写法
 ```typescript
-const selectedUserNames = new Set(selectedUserNameList)
+const selectedNames = new Set(selectedNameList)
 ```
 
 ### 选中内容使用 `selected` 前缀
@@ -147,14 +143,14 @@ const selectedUserNames = new Set(selectedUserNameList)
 
 推荐写法
 ```typescript
-const selectedUserList = userList.filter((userItem) => userItem.selected)
-const selectedRow = tableRowList.find((rowItem) => rowItem.isSelected)
+const selectedItemList = itemList.filter((item) => item.isSelected)
+const selectedRow = rowList.find((row) => row.isSelected)
 ```
 
 不推荐写法
 ```typescript
-const userList = userList.filter((user) => user.selected)
-const selected = categoryList.map((category) => category.name)
+const itemList = itemList.filter((item) => item.isSelected)
+const selected = categoryList.map((item) => item.name)
 ```
 
 ### 遍历单项命名按元素类型区分
@@ -164,23 +160,21 @@ const selected = categoryList.map((category) => category.name)
 
 推荐写法
 ```typescript
-userList.forEach((userItem) => { ... })
-productNameList.map((productName) => { ... })
+itemList.forEach((item) => { ... })
+nameList.map((name) => { ... })
 
-// Map 遍历时使用 Key/Value 后缀（详见 Map 后缀规则）
-userByNameMap.forEach((userValue, userKey) => { ... })
+itemByNameMap.forEach((itemValue, itemKey) => { ... })
 
-// Set 遍历时也按元素类型区分
-selectedUserNameSet.forEach((userName) => { ... })
+selectedNameSet.forEach((name) => { ... })
 ```
 
 不推荐写法
 ```typescript
-userList.forEach((user) => { ... })
-productNameList.map((productNameItem) => { ... })
+itemList.forEach((row) => { ... })
+nameList.map((nameItem) => { ... })
 
-userByNameMap.forEach((value, key) => { ... })
-selectedUserNameSet.forEach((userNameItem) => { ... })
+itemByNameMap.forEach((value, key) => { ... })
+selectedNameSet.forEach((nameItem) => { ... })
 ```
 
 ### 遍历索引使用 `Index` 后缀
@@ -189,14 +183,12 @@ selectedUserNameSet.forEach((userNameItem) => { ... })
 
 推荐写法
 ```typescript
-userList.forEach((userItem, userIndex) => { ... })
-for (let productIndex = 0; productIndex < productList.length; productIndex++) { ... }
+itemList.forEach((item, itemIndex) => { ... })
 ```
 
 不推荐写法
 ```typescript
-userList.forEach((user, idx) => { ... })
-for (let i = 0; i < productList.length; i++) { ... })
+itemList.forEach((item, idx) => { ... })
 ```
 
 ### 外部未处理文本输入使用 `raw` 前缀配合 `Text` 后缀
@@ -205,7 +197,7 @@ for (let i = 0; i < productList.length; i++) { ... })
 
 推荐写法
 ```typescript
-const rawConfigText = await readFile("./config.json", "utf8")
+const rawConfigText = await readText("./config.json", "utf8")
 const config = parseConfig(rawConfigText)
 
 function parseConfig(rawConfigText: string): Config { ... }
@@ -213,7 +205,7 @@ function parseConfig(rawConfigText: string): Config { ... }
 
 不推荐写法
 ```typescript
-const configText = await readFile("./config.json", "utf8")
+const configText = await readText("./config.json", "utf8")
 const config = parseConfig(configText)
 
 function parseConfig(rawConfig: string): Config { ... }
@@ -225,14 +217,14 @@ function parseConfig(rawConfig: string): Config { ... }
 
 推荐写法
 ```typescript
-const appConfig = loadAppConfig()
-const databaseConfig = getDatabaseConfig()
+const requestConfig = loadRequestConfig()
+const clientConfig = getClientConfig()
 ```
 
 不推荐写法
 ```typescript
-const app = loadAppConfig()
-const databaseSettings = getDatabaseConfig()
+const request = loadRequestConfig()
+const clientSettings = getClientConfig()
 ```
 
 ### 单个选项使用 `Option` 后缀
@@ -241,16 +233,16 @@ const databaseSettings = getDatabaseConfig()
 
 推荐写法
 ```typescript
-function execute(commandOption: ExecuteCommandOption): void {}
-const fetchOption = parseFetchOption(rawFetchOptionText)
-commandOptionList.forEach((commandOption) => { ... })
+function execute(option: ExecuteOption): void {}
+const option = parseOption(rawOptionText)
+optionList.forEach((option) => { ... })
 ```
 
 不推荐写法
 ```typescript
-function execute(commandSettings: ExecuteCommandSettings): void {}
-const fetchConfig = parseFetchOption(rawFetchOptionText)
-commandOptionList.forEach((commandOptionItem) => { ... })
+function execute(settings: ExecuteSettings): void {}
+const config = parseOption(rawOptionText)
+optionList.forEach((optionItem) => { ... })
 ```
 
 ### 验证模式使用 `Schema` 后缀
@@ -345,9 +337,9 @@ function getName(info: Config): string {
   return info.value
 }
 
-function buildRequestParamList(info: Config): RequestOptions {
+function buildParamList(info: Config): ParamList {
   return {
-    timeoutMs: 3000,
+    value: "",
   }
 }
 ```
@@ -358,9 +350,9 @@ function name(info: Config): string {
   return info.value
 }
 
-function requestParamList(info: Config): RequestOptions {
+function paramList(info: Config): ParamList {
   return {
-    timeoutMs: 3000,
+    value: "",
   }
 }
 ```
@@ -407,23 +399,23 @@ function loadName(): string {
 
 推荐写法
 ```typescript
-async function loadUserProfile(): Promise<Config> {
-  return await requestUserProfile()
+async function loadItem(): Promise<Item> {
+  return await requestItem()
 }
 
 async function loadConfig(filePath: string): Promise<string> {
-  return await readFile(filePath, "utf8")
+  return await readText(filePath)
 }
 ```
 
 不推荐写法
 ```typescript
-async function getUserProfile(): Promise<Config> {
-  return await requestUserProfile()
+async function getItem(): Promise<Item> {
+  return await requestItem()
 }
 
 async function getConfig(filePath: string): Promise<string> {
-  return await readFile(filePath, "utf8")
+  return await readText(filePath)
 }
 ```
 
@@ -461,18 +453,18 @@ function setInfo(info: Config): void {}
 
 推荐写法
 ```typescript
-function createAppContext(): AppContext {
+function createContext(): Context {
   return {
-    userList: [],
+    itemList: [],
   }
 }
 ```
 
 不推荐写法
 ```typescript
-function buildAppContext(): AppContext {
+function buildContext(): Context {
   return {
-    userList: [],
+    itemList: [],
   }
 }
 ```
@@ -483,18 +475,18 @@ function buildAppContext(): AppContext {
 
 推荐写法
 ```typescript
-function buildRequestOptionList(config: Config): RequestOptions {
+function buildParamList(config: Config): ParamList {
   return {
-    timeoutMs: 3000,
+    value: "",
   }
 }
 ```
 
 不推荐写法
 ```typescript
-function createRequestOptionList(config: Config): RequestOptions {
+function createParamList(config: Config): ParamList {
   return {
-    timeoutMs: 3000,
+    value: "",
   }
 }
 ```
@@ -577,12 +569,12 @@ async function selectItem(): Promise<string> {
 
 推荐写法
 ```typescript
-function addRole(name: string): void {}
+function addItem(name: string): void {}
 ```
 
 不推荐写法
 ```typescript
-function createRole(name: string): void {}
+function createItem(name: string): void {}
 ```
 
 ### 移除用 `remove`
@@ -591,12 +583,12 @@ function createRole(name: string): void {}
 
 推荐写法
 ```typescript
-function removeRole(name: string): void {}
+function removeItem(name: string): void {}
 ```
 
 不推荐写法
 ```typescript
-function deleteRole(name: string): void {}
+function deleteItem(name: string): void {}
 ```
 
 ### 清空内容用 `clear`
@@ -648,7 +640,6 @@ function createConfig(config: Config): void {}
 推荐写法
 ```typescript
 function bindEventList(): void {}
-function bindKeyboardEventList(): void {}
 ```
 
 不推荐写法
@@ -677,9 +668,9 @@ function detachEventList(): void {}
 
 推荐写法
 ```typescript
-function handleItemClick(): void {}
-function handleFormSubmit(): void {}
-function handleDialogClose(): void {}
+function handleClick(): void {}
+function handleSubmit(): void {}
+function handleClose(): void {}
 ```
 
 不推荐写法
@@ -695,23 +686,23 @@ function dialogClose(): void {}
 
 推荐写法
 ```typescript
-function validatePassword(password: string): boolean {
-  return password.length >= 8
+function validatePassword(value: string): boolean {
+  return value.length >= 8
 }
 
-function validateFormData(formData: FormData): boolean {
-  return formData.has("email") && formData.has("password")
+function validateFormData(formData: Record<string, unknown>): boolean {
+  return "name" in formData && "value" in formData
 }
 ```
 
 不推荐写法
 ```typescript
-function isPassword(password: string): boolean {
-  return password.length >= 8
+function isPassword(value: string): boolean {
+  return value.length >= 8
 }
 
-function checkFormData(formData: FormData): boolean {
-  return formData.has("email") && formData.has("password")
+function checkFormData(formData: Record<string, unknown>): boolean {
+  return "name" in formData && "value" in formData
 }
 ```
 
@@ -739,20 +730,20 @@ class parser {}
 
 推荐写法
 ```typescript
-interface Config {
+interface Item {
   value: string
 }
 
-interface RequestOptions {
-  timeoutMs: number
+interface LoadOption {
+  path: string
 }
 
-interface UploadHandler {
-  upload(): void
+interface Handler {
+  handle(): void
 }
 
-interface ConfigLoader {
-  load(): Config
+interface ItemLoader {
+  load(): Item
 }
 
 interface EventHandler {
@@ -762,20 +753,20 @@ interface EventHandler {
 
 不推荐写法
 ```typescript
-interface config {
+interface item {
   value: string
 }
 
-interface requestOptions {
-  timeoutMs: number
+interface loadOption {
+  path: string
 }
 
-interface uploadHandler {
-  upload(): void
+interface handler {
+  handle(): void
 }
 
-interface configLoader {
-  load(): Config
+interface itemLoader {
+  load(): Item
 }
 
 interface eventHandler {
@@ -791,12 +782,12 @@ interface eventHandler {
 
 推荐写法
 ```typescript
-type RequestMode = "sync" | "async"
+type Mode = "a" | "b"
 ```
 
 不推荐写法
 ```typescript
-type requestMode = "sync" | "async"
+type mode = "a" | "b"
 ```
 
 ## 枚举命名规则
@@ -809,19 +800,18 @@ type requestMode = "sync" | "async"
 
 推荐写法
 ```typescript
-const ItemStatus = {
+const Status = {
   IDLE: "idle",
-  UPLOADING: "uploading",
+  BUSY: "busy",
 } as const
 
-type ItemStatus = typeof ItemStatus[keyof typeof ItemStatus]
+type Status = typeof Status[keyof typeof Status]
 ```
 
 不推荐写法
 ```typescript
-enum ItemStatus {
+enum Status {
   IDLE = "idle",
-  UPLOADING = "uploading",
+  BUSY = "busy",
 }
 ```
-

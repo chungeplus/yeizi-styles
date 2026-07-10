@@ -8,17 +8,17 @@
 
 推荐示例
 ```typescript
-interface UserInfo {
+interface Item {
   id: string
   name: string
 }
 
-const UserStatus = {
+const Status = {
   ENABLED: "enabled",
   DISABLED: "disabled",
 } as const
 
-type UserStatus = typeof UserStatus[keyof typeof UserStatus]
+type Status = typeof Status[keyof typeof Status]
 ```
 
 ### 校验内容包含 Zod schema 和校验结构
@@ -27,7 +27,7 @@ type UserStatus = typeof UserStatus[keyof typeof UserStatus]
 
 推荐示例
 ```typescript
-const UserInfoSchema = z.object({
+const ItemSchema = z.object({
   name: z.string(),
 })
 ```
@@ -71,10 +71,10 @@ class AppError extends Error {
 
 推荐示例
 ```typescript
-function buildUserCard(user: UserInfo): UserCard {
+function buildItemCard(item: Item): ItemCard {
   return {
-    id: user.id,
-    name: user.name,
+    id: item.id,
+    name: item.name,
   }
 }
 ```
@@ -85,8 +85,8 @@ function buildUserCard(user: UserInfo): UserCard {
 
 推荐示例
 ```typescript
-function normalizePathSeparators(filePath: string): string {
-  return filePath.replaceAll("\\", "/")
+function normalizePath(path: string): string {
+  return path.replaceAll("\\", "/")
 }
 ```
 
@@ -97,16 +97,16 @@ function normalizePathSeparators(filePath: string): string {
 推荐示例
 ```typescript
 import type {
-  LoadUserDetailData,
-  LoadUserDetailResponse,
-} from "@/types/service/apis/user"
+  LoadDetailData,
+  LoadDetailResponse,
+} from "@/types/service/apis/item"
 import { httpClient } from "@/service/request"
 
-async function loadUserDetail(
-  data: LoadUserDetailData,
-): Promise<LoadUserDetailResponse> {
-  return httpClient.get<LoadUserDetailResponse>({
-    url: `/users/${data.userId}`,
+async function loadDetail(
+  data: LoadDetailData,
+): Promise<LoadDetailResponse> {
+  return httpClient.get<LoadDetailResponse>({
+    url: `/items/${data.itemId}`,
   })
 }
 ```
@@ -124,12 +124,12 @@ async function loadUserDetail(
 推荐示例
 ```text
 features/
-  skill/
+  item/
     list/
     detail/
 types/
   features/
-    skill/
+    item/
       list/
       detail/
 ```
@@ -141,12 +141,12 @@ types/
 推荐示例
 ```text
 features/
-  skill/
+  item/
     get-list.ts
     load-data.ts
 types/
   features/
-    skill/
+    item/
 ```
 
 ### 最小模块目录内再按类型主题拆文件
@@ -157,8 +157,8 @@ types/
 ```text
 types/
   features/
-    skill/
-      item.ts
+    item/
+      info.ts
       request.ts
       response.ts
 ```
@@ -170,12 +170,12 @@ types/
 推荐示例
 ```text
 features/
-  skill/
+  item/
     get-list.ts
     load-data.ts
 schemas/
   features/
-    skill/
+    item/
 ```
 
 ### 最小模块目录内再按校验主题拆文件
@@ -186,8 +186,8 @@ schemas/
 ```text
 schemas/
   features/
-    skill/
-      item.ts
+    item/
+      info.ts
       request.ts
       response.ts
 ```
@@ -199,7 +199,7 @@ schemas/
 推荐示例
 ```text
 features/
-  user/
+  item/
     load-list.ts
 ```
 
@@ -222,7 +222,7 @@ constants/
 ```text
 constants/
   status/
-  platform/
+  mode/
 ```
 
 ### 配置内容放到全局 `config/`
@@ -264,7 +264,7 @@ error/
 推荐示例
 ```text
 features/
-  user/
+  item/
     build-card.ts
 ```
 
@@ -275,8 +275,8 @@ features/
 推荐示例
 ```text
 features/
-  user/
-  order/
+  item/
+  list/
 ```
 
 ### 共享工具代码放到 `tools/`
@@ -287,7 +287,7 @@ features/
 ```text
 tools/
   path/
-    normalize-separators.ts
+    normalize.ts
 ```
 
 ### 共享工具子目录使用通用能力名词
@@ -320,7 +320,7 @@ service/
 ```text
 service/
   apis/
-    user/
+    item/
       load-detail.ts
 ```
 
@@ -332,8 +332,8 @@ service/
 ```text
 service/
   apis/
-    user/
-    order/
+    item/
+    list/
 ```
 
 ### 子目录名词使用小写中划线命名法
@@ -343,23 +343,23 @@ service/
 推荐示例
 ```text
 features/
-  user-profile/
+  item-list/
 tools/
   file-path/
 service/
   apis/
-    remote-user/
+    remote-item/
 ```
 
 不推荐示例
 ```text
 features/
-  UserProfile/
+  ItemList/
 tools/
   file_path/
 service/
   apis/
-    remoteUser/
+    remoteItem/
 ```
 
 ## 共享模块访问规则
@@ -371,41 +371,41 @@ service/
 推荐示例
 ```text
 features/
-  skill/
+  item/
     index.ts
 tools/
   path/
     index.ts
 types/
   features/
-    skill/
+    item/
       index.ts
 schemas/
   features/
-    skill/
+    item/
       index.ts
 service/
   apis/
-    user/
+    item/
       index.ts
 ```
 
 不推荐示例
 ```text
 features/
-  skill/
+  item/
     index.ts
     list/
       index.ts
 types/
   features/
     index.ts
-    skill/
+    item/
       index.ts
 service/
   apis/
-    user/
-      user-index.ts
+    item/
+      item-index.ts
 ```
 
 ### 跨目录导入共享目录内容时停在最小目录桶文件
@@ -414,22 +414,22 @@ service/
 
 推荐示例
 ```typescript
-import { normalizePathSeparators } from "@/tools/path"
-import { buildUserCard } from "@/features/user"
-import { loadUserDetail } from "@/service/apis/user"
-import type { SkillItem, LoadSkillRequest } from "@/types/features/skill"
-import { skillItemSchema, loadSkillRequestSchema } from "@/schemas/features/skill"
+import { normalizePath } from "@/tools/path"
+import { buildCard } from "@/features/item"
+import { loadDetail } from "@/service/apis/item"
+import type { Item, LoadRequest } from "@/types/features/item"
+import { itemSchema, loadRequestSchema } from "@/schemas/features/item"
 ```
 
 不推荐示例
 ```typescript
-import { normalizePathSeparators } from "@/tools"
-import { buildUserCard } from "@/features"
-import { loadUserDetail } from "@/service/apis/user/user-load-detail"
-import type { SkillItem } from "@/types"
-import type { SkillItem } from "@/types/features/skill/item"
-import { skillItemSchema } from "@/schemas"
-import { skillItemSchema } from "@/schemas/features/skill/item"
+import { normalizePath } from "@/tools"
+import { buildCard } from "@/features"
+import { loadDetail } from "@/service/apis/item/item-load-detail"
+import type { Item } from "@/types"
+import type { Item } from "@/types/features/item/info"
+import { itemSchema } from "@/schemas"
+import { itemSchema } from "@/schemas/features/item/info"
 ```
 
 ## 文件命名规则
@@ -441,7 +441,7 @@ import { skillItemSchema } from "@/schemas/features/skill/item"
 推荐示例
 ```text
 tools/
-  skill/
+  item/
     get-list.ts
 error/
   app.ts
@@ -450,19 +450,19 @@ service/
     client.ts
 service/
   apis/
-    user/
+    item/
       load-detail.ts
 types/
   features/
-    skill/
+    item/
       request.ts
 ```
 
 不推荐示例
 ```text
 tools/
-  skill/
-    skill-get-list.ts
+  item/
+    item-get-list.ts
 error/
   app-error.ts
 service/
@@ -470,12 +470,12 @@ service/
     request-client.ts
 service/
   apis/
-    user/
-      user-load-detail.ts
+    item/
+      item-load-detail.ts
 types/
   features/
-    skill/
-      skill-request.ts
+    item/
+      item-request.ts
 ```
 
 ### 文件内符号名不受目录简写影响

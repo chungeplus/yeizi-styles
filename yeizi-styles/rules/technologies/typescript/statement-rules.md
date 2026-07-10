@@ -8,17 +8,17 @@
 
 推荐写法
 ```typescript
-const userName = "Alice"
+const name = "Alice"
 
-let retryCount = 0
-retryCount += 1
+let count = 0
+count += 1
 ```
 
 不推荐写法
 ```typescript
-let userName = "Alice"
+let name = "Alice"
 
-var retryCount = 0
+var count = 0
 ```
 
 ## 模块规则
@@ -29,39 +29,39 @@ var retryCount = 0
 
 推荐写法
 ```typescript
-const ErrorCode = {
-  CONFIG_MISSING: "CONFIG_MISSING",
-  UNKNOWN: "UNKNOWN",
+const Status = {
+  IDLE: "idle",
+  BUSY: "busy",
 } as const
 
-type ErrorCode = typeof ErrorCode[keyof typeof ErrorCode]
+type Status = typeof Status[keyof typeof Status]
 
-interface Config {
+interface Item {
   value: string
 }
 
-function parseConfig(content: string): Config {
+function buildItem(content: string): Item {
   return { value: content }
 }
 
-export { ErrorCode, parseConfig }
-export type { ErrorCode, Config }
+export { Status, buildItem }
+export type { Status, Item }
 ```
 
 不推荐写法
 ```typescript
-export const ErrorCode = {
-  CONFIG_MISSING: "CONFIG_MISSING",
-  UNKNOWN: "UNKNOWN",
+export const Status = {
+  IDLE: "idle",
+  BUSY: "busy",
 } as const
 
-export type ErrorCode = typeof ErrorCode[keyof typeof ErrorCode]
+export type Status = typeof Status[keyof typeof Status]
 
-export interface Config {
+export interface Item {
   value: string
 }
 
-export function parseConfig(content: string): Config {
+export function buildItem(content: string): Item {
   return { value: content }
 }
 ```
@@ -72,11 +72,17 @@ export function parseConfig(content: string): Config {
 
 推荐写法
 ```typescript
-import { parseConfig } from "./parser"
-import type { Config } from "./types"
+import { buildItem } from "./builder"
+import type { Item } from "./types"
 
-export { parseConfig } from "./parser"
-export type { Config } from "./types"
+export { buildItem } from "./builder"
+export type { Item } from "./types"
+```
+
+不推荐写法
+```typescript
+import buildItem from "./builder"
+import * as builder from "./builder"
 ```
 
 ### 禁止使用 `{ default as xxx }` 导入默认导出
@@ -85,22 +91,22 @@ export type { Config } from "./types"
 
 推荐写法
 ```typescript
-import process from "node:process"
-import boxen from "boxen"
-import chalk from "chalk"
+import item from "./item"
+import value from "./value"
+import mode from "./mode"
 ```
 
 不推荐写法
 ```typescript
-import { default as process } from "node:process"
-import { default as boxen } from "boxen"
-import { default as chalk } from "chalk"
+import { default as item } from "./item"
+import { default as value } from "./value"
+import { default as mode } from "./mode"
 ```
 
 不推荐写法
 ```typescript
-import * as parser from "./parser"
-export * from "./parser"
+import * as item from "./item"
+export * from "./item"
 ```
 
 ### 类型导入导出使用 `type` 形式
@@ -109,13 +115,13 @@ export * from "./parser"
 
 推荐写法
 ```typescript
-import { parseConfig } from "./parser"
-import type { Config, RequestOptions } from "./types"
+import { buildItem } from "./builder"
+import type { Item, Mode } from "./types"
 ```
 
 不推荐写法
 ```typescript
-import { parseConfig, Config, RequestOptions } from "./parser"
+import { buildItem, Item, Mode } from "./builder"
 ```
 
 ### 目录桶文件职责
@@ -124,14 +130,14 @@ import { parseConfig, Config, RequestOptions } from "./parser"
 
 推荐写法
 ```typescript
-export { SkillInstaller } from "./skill-installer"
-export type { SkillSource } from "./skill-source"
+export { Builder } from "./builder"
+export type { Source } from "./source"
 ```
 
 不推荐写法
 ```typescript
-export * from "./skill-installer"
-export * from "./skill-source"
+export * from "./builder"
+export * from "./source"
 ```
 
 ## 条件语句规则
@@ -143,7 +149,7 @@ export * from "./skill-source"
 推荐写法
 ```typescript
 if (isReady) {
-  startTask()
+  runTask()
 }
 
 if (!isEnabled) {
@@ -154,7 +160,7 @@ if (!isEnabled) {
 不推荐写法
 ```typescript
 if (isReady === true) {
-  startTask()
+  runTask()
 }
 
 if (isEnabled === false) {
@@ -186,26 +192,26 @@ return isEnabled ? "enabled" : "disabled"
 
 推荐写法
 ```typescript
-if (status === "ready") {
-  return "ready"
+if (mode === "a") {
+  return "a"
 }
 
-if (status === "uploading") {
-  return "uploading"
+if (mode === "b") {
+  return "b"
 }
 
-return "finished"
+return "c"
 ```
 
 不推荐写法
 ```typescript
-switch (status) {
-  case "ready":
-    return "ready"
-  case "uploading":
-    return "uploading"
+switch (mode) {
+  case "a":
+    return "a"
+  case "b":
+    return "b"
   default:
-    return "finished"
+    return "c"
 }
 ```
 
@@ -217,21 +223,21 @@ switch (status) {
 
 推荐写法
 ```typescript
-const enabledUserList = userList.filter((userItem) => userItem.isEnabled)
+const enabledList = list.filter((item) => item.isEnabled)
 
-const userNameList = userList.map((userItem) => userItem.name)
+const nameList = list.map((item) => item.name)
 
-const hasAdminRole = userList.some((userItem) => userItem.role === "admin")
+const hasTag = list.some((item) => item.tag === "a")
 ```
 
 不推荐写法
 ```typescript
-for (const user of userList) {
-  console.log(user.name)
+for (const item of list) {
+  console.log(item.name)
 }
 
-for (let index = 0; index < userList.length; index += 1) {
-  console.log(userList[index].name)
+for (let index = 0; index < list.length; index += 1) {
+  console.log(list[index].name)
 }
 ```
 
@@ -241,18 +247,18 @@ for (let index = 0; index < userList.length; index += 1) {
 
 推荐写法
 ```typescript
-const enabledNameList = Object.values(userMap)
-  .filter((userItem) => userItem.isEnabled)
-  .map((userItem) => userItem.name)
+const enabledList = Object.values(itemMap)
+  .filter((item) => item.isEnabled)
+  .map((item) => item.name)
 
-const enabledRoleEntryList = Object.entries(roleMap)
-  .filter(([, roleName]) => roleName.length > 0)
+const enabledEntryList = Object.entries(valueMap)
+  .filter(([, value]) => value.length > 0)
 
-const roleNameList = Array.from(roleSet)
-  .map((roleName) => roleName.trim())
-  .filter((roleName) => roleName.length > 0)
+const valueList = Array.from(valueSet)
+  .map((value) => value.trim())
+  .filter((value) => value.length > 0)
 
-const letterList = Array.from(nameText)
+const letterList = Array.from(text)
   .filter((letter) => letter !== " ")
 ```
 
@@ -264,8 +270,8 @@ for (const itemId in itemMap) {
   }
 }
 
-for (const roleName of roleSet) {
-  console.log(roleName)
+for (const value of valueSet) {
+  console.log(value)
 }
 ```
 
@@ -277,15 +283,15 @@ for (const roleName of roleSet) {
 
 推荐写法
 ```typescript
-for (const task of taskList) {
-  await runTask(task)
+for (const item of list) {
+  await process(item)
 }
 ```
 
 不推荐写法
 ```typescript
-taskList.forEach(async (task) => {
-  await runTask(task)
+list.forEach(async (item) => {
+  await process(item)
 })
 ```
 
@@ -295,16 +301,15 @@ taskList.forEach(async (task) => {
 
 推荐写法
 ```typescript
-const profileList = await Promise.all(
-  userIdList.map((userId) => loadProfile(userId)),
+const resultList = await Promise.all(
+  idList.map((id) => loadItem(id)),
 )
 ```
 
 不推荐写法
 ```typescript
-const profileList = []
-for (const userId of userIdList) {
-  profileList.push(await loadProfile(userId))
+const resultList = []
+for (const id of idList) {
+  resultList.push(await loadItem(id))
 }
 ```
-
