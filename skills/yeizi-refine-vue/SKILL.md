@@ -20,7 +20,7 @@ description: 在用户要求整理已有 Vue 单文件组件、统一 Vue 写法
 按目标区域读取本技能随附的规则；整份组件整理时读取全部三个区域的规则，专项整理仅读取涉及的区域。跨区域引用同步时，补读相关区域规则。
 
 - [Vue 脚本规则](references/vue/script-rules.md)：组件 API、编译宏、响应式与脚本语言边界；TypeScript 脚本按其中入口读取本技能内的命名、类型、语句和实现规则。
-- [模板规则](references/template/template-rules.md)：标签结构、指令、表达式作用域、空白与平台标签。
+- [模板规则](references/template/template-rules.md)：标签结构、指令、表达式作用域、空白与平台标签；标签属性每行一个、事件绑定名不转 kebab-case。
 - [样式规则](references/style/style-rules.md)：BEM 命名、类名引用、选择器、层叠、作用域与视觉边界。
 
 所有参考文件随本技能独立维护，安装和执行均不需要其他技能。项目硬约束与规则冲突时保留必要写法并说明。

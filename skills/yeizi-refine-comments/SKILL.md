@@ -23,7 +23,7 @@ description: 在用户要求整理、补齐或规范已有前端代码注释，�
 
 | 目标区域 | 参考规则与适用方式 |
 | --- | --- |
-| 留还是删的判断 | [注释留删判据](references/comment-retention-criteria.md)，两条同时成立才留，默认是删 |
+| 留还是删的判断 | [注释留删判据](references/comment-retention-criteria.md)，两条同时成立才留，默认是删；只删改注释的提交要去掉注释后代码逐字相同 |
 | HTML 文件、组件模板 | [HTML 注释规则](references/html-comment-rules.md)，只补必要的结构说明 |
 | CSS、组件 style 区域 | [CSS 注释规则](references/css-comment-rules.md)，只补必要的分区、布局或兼容原因 |
 | TypeScript、TSX 中的脚本 | [TypeScript 注释规则](references/typescript-comment-rules.md)，按对象选择形式：函数、class 和复杂逻辑用多行块，其他普通说明用 `//` |
