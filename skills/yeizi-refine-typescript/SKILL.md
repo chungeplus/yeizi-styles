@@ -22,8 +22,8 @@ description: 在用户要求整理已有 TypeScript 代码、统一 TS 写法或
 全面整理时读取以下全部代码规则并检查适用项；用户明确限定命名、类型等专项时，只读取对应规则，并遵守本技能的修改边界。示例帮助理解规则，不照搬示例中的业务假设。
 
 - [命名规则](references/naming-rules.md)：文件与标识符命名一致性，以及变量、集合、函数、类及类型命名。
-- [类型规则](references/type-rules.md)：输入边界、interface、type、枚举与类型断言。
-- [语句规则](references/statement-rules.md)：声明、模块、分支与遍历。
+- [类型规则](references/type-rules.md)：输入边界、interface、type、枚举与类型断言；状态字段的值码联合、值码常量与映射表键。
+- [语句规则](references/statement-rules.md)：声明、模块（含导出统一在文件底部）、分支与遍历。
 - [实现规则](references/implementation-rules.md)：函数、类、参数修改约束、日志与错误处理。
 
 ## 修改边界

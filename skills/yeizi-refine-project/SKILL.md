@@ -18,7 +18,7 @@ description: 在用户要求整理项目目录、统一文件与 API 命名、�
 ## 规则读取
 
 - [目录与文件规则](references/structure/directory-file-rules.md)：目录职责、完整单词文件名、路径迁移。
-- [API 命名规则](references/api/naming-rules.md)：API 文件、函数、类型与协议字段边界。
+- [API 命名规则](references/api/naming-rules.md)：API 文件、函数、类型与协议字段边界；领域值与展示文案的边界（值码 vs 中文）。
 - [CSS 变量规则](references/style/custom-property-rules.md)：项目命名空间、语义名称、主题覆盖与引用迁移。
 
 全面整理读取全部规则，专项整理只读取涉及的规则；跨类别修改补读相应文件。

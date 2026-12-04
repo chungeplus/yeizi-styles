@@ -28,6 +28,66 @@ const Status = {
 type Status = typeof Status[keyof typeof Status]
 ```
 
+## 领域值类型规则
+
+### 状态字段的类型声明为值码联合
+
+> 状态、类型、枚举这类字段的类型声明用值码联合，不用展示文案联合。值码联合比 `string` 强：拿它跟中文比较会直接报类型错，漏改的地方编译器会指出来。
+
+推荐写法
+```typescript
+import type { TaskState } from "./codes"
+
+interface Task {
+  state: TaskState
+}
+```
+
+不推荐写法
+```typescript
+interface Task {
+  state: "待执行" | "进行中" | "已完成"
+}
+```
+
+### 值码常量与联合类型放同一个文件
+
+> 值码常量对象（`as const`）与由它派生的联合类型放在同一个文件，值码定义只有一处。数字值码（`"50"`）不自解释，给命名常量再引用；英文值码（`pending`）本身可读，直接写字面量。
+
+推荐写法
+```typescript
+const TASK_STATE = {
+  PENDING: "10",
+  RUNNING: "20",
+  DONE: "40",
+} as const
+
+type TaskState = (typeof TASK_STATE)[keyof typeof TASK_STATE]
+
+export { TASK_STATE }
+export type { TaskState }
+```
+
+### 映射表的键用值码
+
+> 拿状态当键的映射表（标签色、状态色、状态文案）键用值码。键用中文的话，改文案就要同时改键和所有取值处。
+
+推荐写法
+```typescript
+const STATE_TAG_TYPE: Record<TaskState, TagType> = {
+  [TASK_STATE.PENDING]: "default",
+  [TASK_STATE.DONE]: "success",
+}
+```
+
+不推荐写法
+```typescript
+const STATE_TAG_TYPE: Record<string, TagType> = {
+  待执行: "default",
+  已完成: "success",
+}
+```
+
 ## 类型定义规则
 
 ### 对象类型使用 `interface`
